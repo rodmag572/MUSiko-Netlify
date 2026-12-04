@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101016">
+  <title>MUSiKO · Administração</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=0.8.1">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">M</span><span>MUSiKO <small>ADMIN STUDIO</small></span></a><a class="back-link" href="/">← Voltar à aplicação</a></header>
+  <main class="shell">
+    <section id="login-view" class="login-card">
+      <div class="eyebrow">ÁREA RESTRITA</div><h1>Bem-vindo ao <em>controlo.</em></h1><p>Acede ao painel para gerir a biblioteca partilhada do MUSiKO.</p>
+      <form id="login-form"><label for="admin-password">Palavra-passe de administração</label><input id="admin-password" type="password" autocomplete="current-password" required minlength="16" placeholder="Palavra-passe definida no Netlify"><button class="button primary" type="submit">Entrar no painel <span>→</span></button><p class="message" id="login-message" role="status"></p></form>
+    </section>
+    <section id="admin-view" hidden>
+      <div class="page-title"><div><div class="eyebrow">CENTRO DE COMANDO</div><h1>Admin <em>Studio.</em></h1><p>As alterações são guardadas na cloud e sincronizadas com todos os dispositivos.</p></div><button id="logout" class="button ghost">Terminar sessão</button></div>
+      <div class="stats-grid" id="stats-grid"><article><small>MÚSICAS</small><strong id="stat-total">—</strong></article><article><small>ATIVAS</small><strong id="stat-active">—</strong></article><article><small>COM INTERVALO</small><strong id="stat-ranges">—</strong></article><article><small>VITÓRIAS</small><strong id="stat-wins">—</strong></article></div>
+      <section class="panel search-panel"><div class="panel-heading"><div><div class="eyebrow">CATÁLOGO SPOTIFY</div><h2>Adicionar música.</h2></div><span class="pill">OAuth / PKCE</span></div><form id="spotify-search-form" class="search-row"><input id="spotify-query" type="search" placeholder="Pesquisar por música ou artista…" required><button class="button primary" type="submit">Pesquisar</button></form><p class="hint">A pesquisa reutiliza a sessão Spotify deste navegador. Se ainda não ligaste a conta, abre a aplicação e liga o Spotify nas definições.</p><div id="spotify-results" class="spotify-results"></div></section>
+      <section class="workspace">
+        <section class="panel library-panel"><div class="panel-heading"><div><div class="eyebrow">BIBLIOTECA CLOUD</div><h2>As tuas músicas.</h2></div><button id="refresh" class="button ghost small">↻ Atualizar</button></div><input id="library-search" class="full-input" type="search" placeholder="Filtrar por título ou artista…"><div class="filter-row"><select id="range-filter"><option value="all">Todos os intervalos</option><option value="defined">Com intervalo definido</option><option value="undefined">Sem intervalo</option></select><select id="active-filter"><option value="all">Todas as músicas</option><option value="active">Ativas</option><option value="inactive">Inativas</option></select></div><div id="song-list" class="song-list"></div><p id="list-count" class="hint"></p></section>
+        <section class="panel editor-panel"><div class="panel-heading"><div><div class="eyebrow">EDITOR INDIVIDUAL</div><h2>Intervalo de reprodução.</h2></div><span class="pill purple">SEGUNDOS</span></div><div id="empty-editor" class="empty-state">Seleciona uma música na lista para editar os seus dados e o intervalo de reprodução.</div><form id="song-editor" hidden>
+          <div class="selected-song"><img id="song-cover" alt=""><div><strong id="song-name">—</strong><small id="song-artist-label">—</small><small id="song-duration-label">Duração: desconhecida</small></div></div>
+          <div class="form-grid"><label>Título<input id="edit-title" required maxlength="240"></label><label>Artista<input id="edit-artist" required maxlength="240"></label><label>Género<input id="edit-genre" maxlength="100"></label><label>Duração (segundos)<input id="edit-duration" type="number" min="1" max="3600" step="1"></label><label class="wide">Spotify URL<input id="edit-spotify" type="url" placeholder="https://open.spotify.com/track/…"></label></div>
+          <button id="resolve-duration" type="button" class="button ghost small duration-lookup">↻ Obter duração e dados do Spotify</button>
+          <div class="timeline-block"><div class="timeline-heading"><strong>Intervalo personalizado</strong><span id="range-summary">Sem intervalo definido</span></div><div class="time-inputs"><label>Segundo de início<input id="custom-start" type="number" min="0" step="0.1" value="0"></label><label>Segundo de fim<input id="custom-end" type="number" min="0" step="0.1" value="0"></label></div><div class="range-sliders"><label>INÍCIO<input id="start-slider" type="range" min="0" max="300" step="0.1" value="0"></label><label>FIM<input id="end-slider" type="range" min="0" max="300" step="0.1" value="0"></label></div><div class="timeline-track"><span id="timeline-fill"></span><i id="timeline-start"></i><i id="timeline-end"></i></div><div class="timeline-labels"><span>0:00</span><span id="timeline-duration">—</span></div><p class="hint">O fim tem de ser superior ao início. Se limpares ambos os campos, o MUSiKO volta ao excerto automático.</p></div>
+          <div class="editor-actions"><button id="test-range" type="button" class="button purple-button">▶ Testar intervalo</button><button type="submit" class="button primary">Guardar alterações</button></div>
+          <div class="secondary-actions"><label class="toggle"><input id="edit-active" type="checkbox"><span></span> Participa nos torneios</label><button id="delete-song" type="button" class="button danger">Eliminar música</button></div><p id="editor-message" class="message" role="status"></p>
+        </form></section>
+      </section>
+      <section class="panel backup-panel"><div class="panel-heading"><div><div class="eyebrow">SEGURANÇA DOS DADOS</div><h2>Backup & estatísticas.</h2></div></div><div class="backup-actions"><button id="export-json" class="button ghost">↓ Exportar JSON</button><label class="button ghost file-button">↑ Importar JSON<input id="import-json" type="file" accept="application/json,.json"></label><select id="import-mode"><option value="merge">Juntar / atualizar por ID</option><option value="replace">Substituir biblioteca inteira</option></select></div><div class="winners-block"><strong>Mais vencedoras</strong><div id="top-winners" class="top-winners"></div></div><p class="hint">Mantém uma cópia JSON fora do Netlify. A importação não elimina dados no modo “Juntar”.</p></section>
+      <footer class="admin-footer"><span>MUSiKO · ADMIN STUDIO</span><span>Netlify Functions + Netlify Blobs</span><a href="/">Voltar à aplicação ↗</a></footer>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="config.js?v=0.8.1"></script><script src="spotify-integration.js?v=0.8.1" defer></script><script src="admin.js?v=0.8.1" defer></script>
+</body></html>
