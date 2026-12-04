@@ -19,4 +19,4 @@ Referências oficiais consultadas em 4 de dezembro de 2026:
 - https://developer.spotify.com/documentation/web-playback-sdk/reference
 - https://developer.spotify.com/documentation/web-api/concepts/quota-modes
 
-Este documento é uma revisão técnica de risco, não é aconselhamento jurídico nem uma decisão oficial da Spotify.
+Este documento é uma revisão técnica de risco, não é aconselhamento jurídico nem uma decisão oficial da Spotify
